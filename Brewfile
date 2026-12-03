@@ -1,8 +1,7 @@
-# Taps
-tap 'homebrew/cask'
-tap 'homebrew/cask-fonts'
-tap 'homebrew/cask-versions'
-tap 'homebrew/bundle'
+# Taps (third-party taps must be trusted or Homebrew refuses to load them)
+tap 'anomalyco/tap', trusted: true
+tap 'nikitabobko/tap', trusted: true
+tap 'mongodb/brew', trusted: true
 
 # Install GNU core utilities (those that come with macOS are outdated)
 brew 'coreutils'
@@ -29,17 +28,35 @@ brew 'fzf'
 brew 'lazydocker'
 brew 'python'
 brew 'ripgrep'
+brew 'anomalyco/tap/opencode-v2'
+brew 'gh'
+brew 'lazygit'
+brew 'fd'
+brew 'fnm'
+brew 'luarocks'
+brew 'mas'
 
 # Development
 brew 'imagemagick'
+brew 'mongodb/brew/mongodb-database-tools'
+cask 'docker-desktop'
+cask 'android-platform-tools'
 
 # Editors
 cask 'sublime-text'
 
+# Terminal / window manager
+cask 'ghostty'
+cask 'nikitabobko/tap/aerospace'
+
+# Apps
+cask 'raycast'
+
 # Fonts
 cask 'font-source-code-pro-for-powerline'
 cask 'font-source-code-pro'
-cask 'font-source-sans-pro'
-cask 'font-source-serif-pro'
-cask 'font-cascadia'
+cask 'font-source-sans-3'
+cask 'font-source-serif-4'
+cask 'font-cascadia-code'
+cask 'font-caskaydia-cove-nerd-font'
 cask 'font-fira-code'

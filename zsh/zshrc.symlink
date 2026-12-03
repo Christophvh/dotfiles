@@ -55,7 +55,7 @@ ZSH_CUSTOM=$DOTFILES/zsh
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git git-extras httpie github npm sublime vagrant zsh-autosuggestions alias-tips)
+plugins=(git git-extras httpie gh npm sublime zsh-autosuggestions alias-tips)
 
 ZSH_DISABLE_COMPFIX=true
 # Activate Oh-My-Zsh
@@ -125,3 +125,11 @@ fpath=(/Users/christophvanhees/.docker/completions $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

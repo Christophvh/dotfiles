@@ -17,20 +17,17 @@ source symlink.sh
 # Check for Homebrew and install if we don't have it
   if test ! "$( command -v brew )"; then
       echo "Installing homebrew"
-      /bin/bash "$( curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh )"
+      /bin/bash -c "$( curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh )"
   fi
 
 # Update Homebrew recipes
 brew update
 
 # Install all our dependencies with bundle (See Brewfile)
-brew tap homebrew/bundle
 brew bundle
 
-# after the install, install neovim python libraries
-echo -e "\\n\\nRunning Neovim Python install"
-echo "=============================="
-pip3 install pynvim
+# Install Claude Code with Anthropic's native installer (auto-updates in background)
+curl -fsSL https://claude.ai/install.sh | bash
 
 # Change the default shell to zsh
 zsh_path="$( command -v zsh )"
