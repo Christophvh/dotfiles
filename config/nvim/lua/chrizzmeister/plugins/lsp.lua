@@ -44,6 +44,8 @@ return {
 					format = false, -- prettierd/eslint_d handle this
 				},
 			},
+			-- Starts only with .oxlintrc.json or a Vite+ `lint` block; prefers local `vp lint --lsp`
+			oxlint = {},
 			-- Keep lspconfig's smart root (tailwind.config.*); do not force .git
 			tailwindcss = {
 				settings = {

@@ -27,8 +27,8 @@ return {
 			end,
 	},
 
-	-- CodeCompanion: drive external CLI agents (cursor-cli, opencode) from
-	-- Neovim. CLI interaction runs the agent's TUI in a Neovim terminal and
+	-- CodeCompanion: drive external CLI agents (cursor-cli, opencode, claude
+	-- code) from Neovim. CLI interaction runs the agent's TUI in a Neovim terminal and
 	-- pipes prompts/visual-selections from any buffer. ACP adapters are also
 	-- wired for the chat buffer. Leader is `,`, so keybinds use <leader>c*.
 	{
@@ -67,6 +67,12 @@ return {
 							description = "Cursor CLI (agent)",
 							provider = "terminal",
 						},
+						claude_code = {
+							cmd = "claude",
+							args = {},
+							description = "Claude Code CLI",
+							provider = "terminal",
+						},
 					},
 					opts = {
 						auto_insert = true,
@@ -88,7 +94,7 @@ return {
 			vim.keymap.set("n", "<leader>cd", function() cc.cli("#{diagnostics} Can you fix these?", { focus = false, submit = true }) end, { desc = "CodeCompanion: fix diagnostics" })
 			vim.keymap.set("n", "<leader>ct", function() cc.cli("#{terminal} Sharing the output from the terminal. Can you fix it?", { focus = false, submit = true }) end, { desc = "CodeCompanion: fix terminal output" })
 			vim.keymap.set("n", "<leader>cc", function()
-				local agents = { "cursor_cli", "opencode" }
+				local agents = { "cursor_cli", "opencode", "claude_code" }
 				vim.ui.select(agents, { prompt = "CLI agent:" }, function(choice)
 					if choice then cc.cli({ agent = choice }) end
 				end)
