@@ -11,7 +11,7 @@ macOS dotfiles repo. Config is applied via symlinks (`symlink.sh`) and Homebrew 
 ## Setup
 
 ```bash
-./install.sh          # Oh My Zsh, symlinks, Homebrew bundle, pynvim, npm globals, osx prefs
+./install.sh          # Oh My Zsh, symlinks, Homebrew bundle, Claude Code, npm globals, osx prefs
 ./symlink.sh          # Symlinks only (safe to re-run; skips existing targets)
 brew bundle           # Install/update from Brewfile
 ```
@@ -65,10 +65,10 @@ Notable stack:
 |---|---|
 | TS/JS LSP | `vtsls` (not `ts_ls`) |
 | Completion | `blink.cmp` (+ capabilities on LSP clients) |
-| Format / lint-fix | `conform.nvim`: `eslint_d` then `prettierd` on save |
-| ESLint diagnostics | `eslint` LSP (`format = false`) |
+| Format / lint-fix | `conform.nvim` on save: oxlint fix-all (if attached), `eslint_d` (only with an ESLint config), then one formatter per project: `vp_fmt` (Vite+) → `oxfmt` → `prettierd` |
+| Lint diagnostics | `eslint` LSP (`format = false`); `oxlint` LSP (prefers local `vp lint --lsp`) |
 | Tailwind | `tailwindcss` LSP (document colors disabled) |
-| AI | Windsurf (Codeium); Copilot disabled to avoid dual Node daemons |
+| AI | Windsurf (Codeium); Copilot disabled to avoid dual Node daemons. CodeCompanion drives CLI agents (cursor-cli, opencode, Claude Code) |
 
 When changing LSP/formatters, keep Mason `ensure_installed` in sync via `opts.servers` keys and conform `formatters_by_ft`.
 

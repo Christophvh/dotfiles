@@ -55,8 +55,8 @@ Neovim is configured with Lua, Lazy.nvim, Mason, and native Neovim LSP configura
 
 - TypeScript and JavaScript: `vtsls`, using the workspace TypeScript version.
 - Completion: `blink.cmp` with LSP auto-imports and Codeium/Windsurf ghost text.
-- Diagnostics: ESLint LSP.
-- Formatting and autofixes: Conform runs `eslint_d` followed by `prettierd` on save.
+- Diagnostics: ESLint and oxlint LSPs.
+- Formatting and autofixes: on save, Conform applies oxlint fixes, runs `eslint_d` (only in projects with an ESLint config), then one formatter per project: `vp fmt` for Vite+, else `oxfmt` when configured or installed, else `prettierd`.
 - Styling: Tailwind CSS LSP with `cva` and `cx` class detection.
 - Tests: Neotest with Jest and Vitest adapters.
 - Parsing: Treesitter with TypeScript, TSX, JavaScript, GraphQL, SQL, and related parsers.
